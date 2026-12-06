@@ -18,10 +18,12 @@ def tracked_run(model_name, seed=SEED, run_name=None, **params):
         mlflow.log_param("data_sha256", info["data_sha256"][:16])
         #   3. les métriques de test (info["metrics"]) et de validation croisée (info["cv"]) : mlflow.log_metrics
         mlflow.log_metrics({ **info["metrics"], **info["cv"] })
-        #   4. le modèle, avec sa signature (infer_signature) et un exemple d'entrée :
-        #        mlflow.sklearn.log_model(model, name="model", signature=..., input_example=...,
-        #                                 serialization_format="cloudpickle")   # requis pour les modèles à base d'arbres (MLflow 3)
         input_example = load_data()[FEATURES].head(5)
         signature = infer_signature(input_example, model.predict(input_example))
-        mlflow.sklearn.log_model( model, name="model", signature=signature, input_example=input_example, serialization_format="cloudpickle")
+        mlflow.sklearn.log_model( model,
+                                 name="model",
+                                 signature=signature,
+                                 input_example=input_example,
+                                 serialization_format="cloudpickle",
+                                 )
         return run.info.run_id, info

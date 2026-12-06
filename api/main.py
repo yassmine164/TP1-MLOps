@@ -32,7 +32,8 @@ def get_model():
 @app.get("/health")
 def health():
     get_model()
-    return {"status": "ok", "model_version": _state["meta"].get("registry_version")}
+    return {"status": "ok",
+            "model_version": _state["meta"].get("registry_version")}
 
 
 @app.post("/predict")
@@ -61,7 +62,11 @@ def predict(patient: Patient):
     # 4. Journaliser la requête dans un fichier JSONL
     PRED_LOG.parent.mkdir(parents=True, exist_ok=True)
 
-    log_entry = {"timestamp": datetime.now(timezone.utc).isoformat(), **valeurs, "prediction": prediction, "proba_malignant": proba_malignant}
+    log_entry = {"timestamp": datetime.now(timezone.utc).isoformat(),
+                 **valeurs,
+                 "prediction": prediction,
+                 "proba_malignant": proba_malignant,
+                 }
 
     with PRED_LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps(log_entry) + "\n")
@@ -77,4 +82,5 @@ def predict(patient: Patient):
 
 @app.get("/stats")
 def stats():
-    return {"n_predictions": _state["n"], "n_malignant": _state["n_malignant"]}
+    return {"n_predictions": _state["n"],
+            "n_malignant": _state["n_malignant"]}
