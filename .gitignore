@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# MLflow local
+mlruns/
+mlflow.db
+
+# Logs locaux
+logs/
+*.log
+
+# Fichiers temporaires
+.ipynb_checkpoints/
+.DS_Store
+
+# Installation locale
+InstallationLog.txt
